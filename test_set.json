@@ -1,3 +1,794 @@
 [
-  {"question": "hihi cả nhà tự tạo testset bằng cơm nhé", "ground_truth": "Không kịp tạo luôn"},
+  {
+    "id": "vn_law_civil_001",
+    "domain": "civil_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Theo Bộ luật Dân sự 2015, một giao dịch dân sự có hiệu lực khi đáp ứng những điều kiện cơ bản nào?",
+    "ground_truth": "Một giao dịch dân sự có hiệu lực khi chủ thể có năng lực pháp luật dân sự và năng lực hành vi dân sự phù hợp; các bên hoàn toàn tự nguyện; mục đích và nội dung của giao dịch không vi phạm điều cấm của luật và không trái đạo đức xã hội. Hình thức của giao dịch chỉ là điều kiện có hiệu lực nếu luật có quy định.",
+    "reference_contexts": [
+      "Bộ luật Dân sự 2015 quy định điều kiện có hiệu lực của giao dịch dân sự gồm năng lực chủ thể phù hợp, ý chí tự nguyện, mục đích và nội dung hợp pháp, không trái đạo đức xã hội; hình thức giao dịch là điều kiện có hiệu lực trong trường hợp luật quy định."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 117"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Nêu căn cứ điều luật rồi liệt kê điều kiện.",
+    "evaluation_tags": [
+      "factoid",
+      "civil_transaction",
+      "validity_conditions"
+    ]
+  },
+  {
+    "id": "vn_law_civil_002",
+    "domain": "civil_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Nếu hai bên tự nguyện ký một thỏa thuận nhưng mục đích của thỏa thuận vi phạm điều cấm của luật thì thỏa thuận đó có đủ điều kiện có hiệu lực không?",
+    "ground_truth": "Không. Dù các bên tự nguyện, giao dịch vẫn không đủ điều kiện có hiệu lực nếu mục đích hoặc nội dung vi phạm điều cấm của luật hoặc trái đạo đức xã hội.",
+    "reference_contexts": [
+      "Điều kiện có hiệu lực của giao dịch dân sự là các điều kiện đồng thời. Tự nguyện chỉ là một điều kiện; giao dịch còn phải có mục đích và nội dung không vi phạm điều cấm của luật và không trái đạo đức xã hội."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 117"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Kết luận trước, sau đó giải thích điều kiện bị thiếu.",
+    "evaluation_tags": [
+      "scenario",
+      "civil_transaction",
+      "invalidity"
+    ]
+  },
+  {
+    "id": "vn_law_civil_003",
+    "domain": "civil_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Giao dịch dân sự giả tạo để che giấu một giao dịch khác được xử lý như thế nào về hiệu lực?",
+    "ground_truth": "Giao dịch dân sự giả tạo bị vô hiệu. Giao dịch bị che giấu vẫn có hiệu lực nếu giao dịch đó đáp ứng điều kiện có hiệu lực, trừ trường hợp giao dịch bị che giấu cũng vô hiệu theo quy định pháp luật.",
+    "reference_contexts": [
+      "Bộ luật Dân sự 2015 quy định giao dịch dân sự được xác lập một cách giả tạo nhằm che giấu một giao dịch khác thì giao dịch giả tạo vô hiệu; giao dịch bị che giấu được xem xét hiệu lực riêng theo điều kiện luật định."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 124"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Phân biệt giao dịch giả tạo và giao dịch bị che giấu.",
+    "evaluation_tags": [
+      "scenario",
+      "civil_transaction",
+      "simulated_transaction"
+    ]
+  },
+  {
+    "id": "vn_law_civil_004",
+    "domain": "civil_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Một giao dịch bằng văn bản vi phạm yêu cầu công chứng, chứng thực nhưng các bên đã thực hiện ít nhất hai phần ba nghĩa vụ thì có thể được công nhận hiệu lực không?",
+    "ground_truth": "Có thể. Nếu giao dịch đã lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực và một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ, Tòa án có thể ra quyết định công nhận hiệu lực theo yêu cầu của một bên hoặc các bên.",
+    "reference_contexts": [
+      "Đối với giao dịch dân sự bằng văn bản vi phạm quy định bắt buộc về công chứng, chứng thực, nếu một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ thì Tòa án có thể công nhận hiệu lực theo yêu cầu; khi đó các bên không phải thực hiện công chứng, chứng thực lại."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 129"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Trả lời có điều kiện và nêu rõ điều kiện hai phần ba nghĩa vụ.",
+    "evaluation_tags": [
+      "scenario",
+      "civil_transaction",
+      "form_defect"
+    ]
+  },
+  {
+    "id": "vn_law_civil_005",
+    "domain": "civil_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Căn cứ phát sinh trách nhiệm bồi thường thiệt hại ngoài hợp đồng theo Bộ luật Dân sự 2015 là gì?",
+    "ground_truth": "Trách nhiệm bồi thường thiệt hại ngoài hợp đồng phát sinh khi một người có hành vi xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản hoặc quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại, trừ trường hợp Bộ luật Dân sự hoặc luật liên quan có quy định khác.",
+    "reference_contexts": [
+      "Bộ luật Dân sự 2015 quy định người có hành vi xâm phạm các lợi ích được pháp luật bảo vệ của người khác mà gây thiệt hại thì phải bồi thường, trừ trường hợp pháp luật có quy định khác."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 584"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Nêu nguyên tắc chung và ngoại lệ theo luật.",
+    "evaluation_tags": [
+      "factoid",
+      "tort_liability",
+      "civil_law"
+    ]
+  },
+  {
+    "id": "vn_law_civil_006",
+    "domain": "civil_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Nếu thiệt hại phát sinh hoàn toàn do sự kiện bất khả kháng thì người gây thiệt hại có phải bồi thường không?",
+    "ground_truth": "Thông thường không phải bồi thường nếu thiệt hại phát sinh do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại, trừ trường hợp các bên có thỏa thuận khác hoặc luật có quy định khác.",
+    "reference_contexts": [
+      "Bộ luật Dân sự 2015 loại trừ trách nhiệm bồi thường trong trường hợp thiệt hại phát sinh do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại, trừ khi có thỏa thuận hoặc luật khác quy định khác."
+    ],
+    "legal_basis": [
+      "Bộ luật Dân sự 2015, Điều 584 khoản 2"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Nêu nguyên tắc loại trừ và ngoại lệ.",
+    "evaluation_tags": [
+      "scenario",
+      "force_majeure",
+      "tort_liability"
+    ]
+  },
+  {
+    "id": "vn_law_labor_001",
+    "domain": "labor_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Theo Bộ luật Lao động 2019, thời gian thử việc tối đa đối với công việc cần trình độ cao đẳng trở lên là bao lâu?",
+    "ground_truth": "Thời gian thử việc tối đa là 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên.",
+    "reference_contexts": [
+      "Bộ luật Lao động 2019 quy định thời gian thử việc theo tính chất và mức độ phức tạp của công việc; với công việc cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên, thời gian thử việc không quá 60 ngày."
+    ],
+    "legal_basis": [
+      "Bộ luật Lao động 2019, Điều 25"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"
+    ],
+    "expected_answer_style": "Trả lời con số trực tiếp và nêu điều kiện áp dụng.",
+    "evaluation_tags": [
+      "factoid",
+      "probation",
+      "labor_law"
+    ]
+  },
+  {
+    "id": "vn_law_labor_002",
+    "domain": "labor_law",
+    "difficulty": "easy",
+    "query_type": "scenario",
+    "question": "Doanh nghiệp trả lương thử việc bằng 80% lương của công việc chính thức thì có phù hợp Bộ luật Lao động 2019 không?",
+    "ground_truth": "Không phù hợp. Lương thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó; mức 80% thấp hơn ngưỡng tối thiểu.",
+    "reference_contexts": [
+      "Bộ luật Lao động 2019 quy định tiền lương trong thời gian thử việc do hai bên thỏa thuận nhưng không được thấp hơn 85% mức lương của công việc đó."
+    ],
+    "legal_basis": [
+      "Bộ luật Lao động 2019, Điều 26"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"
+    ],
+    "expected_answer_style": "Kết luận hợp pháp/không hợp pháp rồi tính theo ngưỡng 85%.",
+    "evaluation_tags": [
+      "scenario",
+      "probation_salary",
+      "labor_law"
+    ]
+  },
+  {
+    "id": "vn_law_labor_003",
+    "domain": "labor_law",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Người sử dụng lao động có được thử việc nhiều lần cho cùng một công việc không?",
+    "ground_truth": "Không. Thời gian thử việc do hai bên thỏa thuận nhưng chỉ được thử việc một lần đối với một công việc.",
+    "reference_contexts": [
+      "Bộ luật Lao động 2019 quy định thời gian thử việc do các bên thỏa thuận theo tính chất công việc, nhưng nguyên tắc là chỉ thử việc một lần đối với một công việc."
+    ],
+    "legal_basis": [
+      "Bộ luật Lao động 2019, Điều 25"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"
+    ],
+    "expected_answer_style": "Trả lời không và nhấn mạnh phạm vi 'một công việc'.",
+    "evaluation_tags": [
+      "factoid",
+      "probation",
+      "labor_law"
+    ]
+  },
+  {
+    "id": "vn_law_labor_004",
+    "domain": "labor_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Làm thêm giờ có bắt buộc phải có sự đồng ý của người lao động không?",
+    "ground_truth": "Có. Việc tổ chức làm thêm giờ phải có sự đồng ý của người lao động, đồng thời phải tuân thủ các giới hạn về số giờ làm thêm theo Bộ luật Lao động 2019 và văn bản hướng dẫn.",
+    "reference_contexts": [
+      "Bộ luật Lao động 2019 quy định người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng các điều kiện, trong đó có sự đồng ý của người lao động và tuân thủ giới hạn thời giờ làm thêm."
+    ],
+    "legal_basis": [
+      "Bộ luật Lao động 2019, Điều 107",
+      "Nghị định 145/2020/NĐ-CP, quy định hướng dẫn về làm thêm giờ"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"
+    ],
+    "expected_answer_style": "Trả lời có và nêu thêm điều kiện giới hạn giờ.",
+    "evaluation_tags": [
+      "scenario",
+      "overtime",
+      "labor_law"
+    ]
+  },
+  {
+    "id": "vn_law_labor_005",
+    "domain": "labor_law",
+    "difficulty": "hard",
+    "query_type": "multi_constraint",
+    "question": "Nếu áp dụng chế độ làm việc theo ngày, giới hạn làm thêm trong một ngày bình thường được hiểu như thế nào?",
+    "ground_truth": "Trong chế độ làm việc theo ngày, số giờ làm thêm trong ngày bình thường không được vượt quá 50% số giờ làm việc bình thường trong ngày. Với ngày làm việc bình thường 8 giờ, cách hiểu phổ biến là làm thêm tối đa 4 giờ trong ngày đó, đồng thời vẫn phải tuân thủ các giới hạn khác theo luật.",
+    "reference_contexts": [
+      "Quy định hướng dẫn về làm thêm giờ nêu rằng với chế độ làm việc theo ngày, số giờ làm thêm không quá 50% số giờ làm việc bình thường trong một ngày; các giới hạn tổng thời gian làm việc và làm thêm vẫn phải được kiểm tra đồng thời."
+    ],
+    "legal_basis": [
+      "Bộ luật Lao động 2019, Điều 107",
+      "Nghị định 145/2020/NĐ-CP"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"
+    ],
+    "expected_answer_style": "Nêu quy tắc 50%, minh họa với ngày 8 giờ và không bỏ qua giới hạn khác.",
+    "evaluation_tags": [
+      "multi_constraint",
+      "overtime",
+      "labor_law"
+    ]
+  },
+  {
+    "id": "vn_law_consumer_001",
+    "domain": "consumer_protection",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Luật Bảo vệ quyền lợi người tiêu dùng 2023 có hiệu lực từ ngày nào?",
+    "ground_truth": "Luật Bảo vệ quyền lợi người tiêu dùng 2023 có hiệu lực từ ngày 01/7/2024.",
+    "reference_contexts": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023 được Quốc hội ban hành ngày 20/6/2023 và có hiệu lực thi hành từ ngày 01/7/2024."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023, Điều 80"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx"
+    ],
+    "expected_answer_style": "Trả lời ngày hiệu lực trực tiếp.",
+    "evaluation_tags": [
+      "factoid",
+      "effective_date",
+      "consumer_protection"
+    ]
+  },
+  {
+    "id": "vn_law_consumer_002",
+    "domain": "consumer_protection",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Người tiêu dùng có những nhóm quyền cơ bản nào khi tham gia giao dịch, sử dụng sản phẩm, hàng hóa, dịch vụ?",
+    "ground_truth": "Người tiêu dùng có các quyền cơ bản như được bảo đảm an toàn về tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản và thông tin; được cung cấp thông tin chính xác, đầy đủ; được lựa chọn sản phẩm, hàng hóa, dịch vụ; được góp ý, khiếu nại, yêu cầu bồi thường và được tư vấn, hỗ trợ, hướng dẫn kiến thức tiêu dùng.",
+    "reference_contexts": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023 ghi nhận quyền của người tiêu dùng về an toàn, bảo vệ thông tin, được cung cấp thông tin, lựa chọn hàng hóa dịch vụ, góp ý, khiếu nại, yêu cầu bồi thường và được hỗ trợ trong tiêu dùng."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023, Điều 4"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx"
+    ],
+    "expected_answer_style": "Nhóm quyền theo cụm, không cần chép nguyên văn toàn bộ điều luật.",
+    "evaluation_tags": [
+      "factoid",
+      "consumer_rights",
+      "consumer_protection"
+    ]
+  },
+  {
+    "id": "vn_law_consumer_003",
+    "domain": "consumer_protection",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Một nền tảng bán hàng không cung cấp thông tin rõ ràng về sản phẩm và người bán. Người tiêu dùng có thể dựa vào quyền nào để yêu cầu minh bạch thông tin?",
+    "ground_truth": "Người tiêu dùng có thể dựa vào quyền được cung cấp thông tin chính xác, đầy đủ về tổ chức, cá nhân kinh doanh, nội dung giao dịch, nguồn gốc, xuất xứ, đặc tính, công dụng, giá và các thông tin cần thiết khác của sản phẩm, hàng hóa, dịch vụ.",
+    "reference_contexts": [
+      "Quyền của người tiêu dùng theo Luật Bảo vệ quyền lợi người tiêu dùng 2023 bao gồm quyền được cung cấp thông tin chính xác, đầy đủ liên quan đến tổ chức, cá nhân kinh doanh và sản phẩm, hàng hóa, dịch vụ được giao dịch."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023, Điều 4"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx"
+    ],
+    "expected_answer_style": "Gắn tình huống với quyền được cung cấp thông tin.",
+    "evaluation_tags": [
+      "scenario",
+      "information_transparency",
+      "consumer_protection"
+    ]
+  },
+  {
+    "id": "vn_law_consumer_004",
+    "domain": "consumer_protection",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Hoạt động bảo vệ quyền lợi người tiêu dùng theo Luật 2023 phải tuân thủ những nguyên tắc nền tảng nào?",
+    "ground_truth": "Hoạt động bảo vệ quyền lợi người tiêu dùng phải được thực hiện chủ động, kịp thời, công bằng, minh bạch, đúng pháp luật; không được xâm phạm lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân khác; đồng thời bảo đảm công bằng, bình đẳng, tự nguyện và không trái pháp luật, đạo đức xã hội trong giao dịch.",
+    "reference_contexts": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023 đặt ra nguyên tắc bảo vệ chủ động, kịp thời, công bằng, minh bạch, đúng pháp luật; hoạt động bảo vệ không được xâm phạm lợi ích hợp pháp của chủ thể khác và phải bảo đảm bình đẳng, tự nguyện trong giao dịch."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023, Điều 3"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx"
+    ],
+    "expected_answer_style": "Tóm tắt nguyên tắc, tránh liệt kê máy móc quá dài.",
+    "evaluation_tags": [
+      "factoid",
+      "principles",
+      "consumer_protection"
+    ]
+  },
+  {
+    "id": "vn_law_cyber_001",
+    "domain": "cybersecurity_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Luật An ninh mạng 2018 điều chỉnh những vấn đề chính nào?",
+    "ground_truth": "Luật An ninh mạng 2018 điều chỉnh hoạt động bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội trên không gian mạng; đồng thời quy định trách nhiệm của cơ quan, tổ chức, cá nhân có liên quan.",
+    "reference_contexts": [
+      "Phạm vi điều chỉnh của Luật An ninh mạng 2018 là hoạt động bảo vệ an ninh quốc gia, bảo đảm trật tự an toàn xã hội trên không gian mạng và trách nhiệm của các chủ thể liên quan."
+    ],
+    "legal_basis": [
+      "Luật An ninh mạng 2018, Điều 1"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-an-ninh-mang-2018-351416.aspx"
+    ],
+    "expected_answer_style": "Nêu phạm vi điều chỉnh ở cấp khái quát.",
+    "evaluation_tags": [
+      "factoid",
+      "scope",
+      "cybersecurity_law"
+    ]
+  },
+  {
+    "id": "vn_law_cyber_002",
+    "domain": "cybersecurity_law",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Theo Luật An ninh mạng 2018, trẻ em có những quyền gì khi tham gia không gian mạng?",
+    "ground_truth": "Trẻ em có quyền được bảo vệ, được tiếp cận thông tin, tham gia hoạt động xã hội, vui chơi, giải trí, giữ bí mật cá nhân và đời sống riêng tư, cùng các quyền khác khi tham gia không gian mạng.",
+    "reference_contexts": [
+      "Điều về bảo vệ trẻ em trên không gian mạng ghi nhận trẻ em có quyền được bảo vệ, tiếp cận thông tin, tham gia hoạt động xã hội, vui chơi, giải trí, bảo mật cá nhân và đời sống riêng tư trên không gian mạng."
+    ],
+    "legal_basis": [
+      "Luật An ninh mạng 2018, Điều 29"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-an-ninh-mang-2018-351416.aspx"
+    ],
+    "expected_answer_style": "Liệt kê các nhóm quyền, giữ ngôn ngữ an toàn và không suy diễn.",
+    "evaluation_tags": [
+      "factoid",
+      "children_online_safety",
+      "cybersecurity_law"
+    ]
+  },
+  {
+    "id": "vn_law_cyber_003",
+    "domain": "cybersecurity_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Khi phát hiện hành vi sử dụng không gian mạng gây nguy hại cho trẻ em, lực lượng chuyên trách và cơ quan chức năng có trách nhiệm gì?",
+    "ground_truth": "Lực lượng chuyên trách bảo vệ an ninh mạng và cơ quan chức năng có trách nhiệm áp dụng biện pháp để phòng ngừa, phát hiện, ngăn chặn và xử lý nghiêm hành vi sử dụng không gian mạng gây nguy hại cho trẻ em hoặc xâm phạm trẻ em, quyền trẻ em.",
+    "reference_contexts": [
+      "Quy định về bảo vệ trẻ em trên không gian mạng giao trách nhiệm cho lực lượng chuyên trách và cơ quan chức năng trong việc phòng ngừa, phát hiện, ngăn chặn, xử lý hành vi gây nguy hại hoặc xâm phạm trẻ em trên không gian mạng."
+    ],
+    "legal_basis": [
+      "Luật An ninh mạng 2018, Điều 29"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-an-ninh-mang-2018-351416.aspx"
+    ],
+    "expected_answer_style": "Nêu chuỗi trách nhiệm: phòng ngừa, phát hiện, ngăn chặn, xử lý.",
+    "evaluation_tags": [
+      "scenario",
+      "children_online_safety",
+      "cybersecurity_law"
+    ]
+  },
+  {
+    "id": "vn_law_pdp_001",
+    "domain": "personal_data_protection",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân có hiệu lực từ ngày nào?",
+    "ground_truth": "Nghị định 13/2023/NĐ-CP có hiệu lực từ ngày 01/7/2023.",
+    "reference_contexts": [
+      "Nghị định số 13/2023/NĐ-CP của Chính phủ về bảo vệ dữ liệu cá nhân được ban hành ngày 17/4/2023 và có hiệu lực từ ngày 01/7/2023."
+    ],
+    "legal_basis": [
+      "Nghị định 13/2023/NĐ-CP"
+    ],
+    "source_urls": [
+      "https://vanban.chinhphu.vn/?docid=207759&pageid=27160"
+    ],
+    "expected_answer_style": "Trả lời ngày hiệu lực trực tiếp.",
+    "evaluation_tags": [
+      "factoid",
+      "effective_date",
+      "personal_data_protection"
+    ]
+  },
+  {
+    "id": "vn_law_pdp_002",
+    "domain": "personal_data_protection",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Theo Nghị định 13/2023/NĐ-CP, chủ thể dữ liệu có những nhóm quyền nào liên quan tới dữ liệu cá nhân của mình?",
+    "ground_truth": "Chủ thể dữ liệu có các quyền như được biết, đồng ý, truy cập, rút lại sự đồng ý, xóa dữ liệu, hạn chế xử lý, cung cấp dữ liệu, phản đối xử lý dữ liệu, khiếu nại, tố cáo, khởi kiện, yêu cầu bồi thường thiệt hại và tự bảo vệ theo quy định pháp luật.",
+    "reference_contexts": [
+      "Nghị định 13/2023/NĐ-CP ghi nhận nhiều quyền của chủ thể dữ liệu, bao gồm biết, đồng ý, truy cập, rút lại đồng ý, xóa hoặc hạn chế xử lý, yêu cầu cung cấp dữ liệu, phản đối xử lý, khiếu nại, tố cáo, khởi kiện, yêu cầu bồi thường và tự bảo vệ."
+    ],
+    "legal_basis": [
+      "Nghị định 13/2023/NĐ-CP, Điều 9"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-465185.aspx"
+    ],
+    "expected_answer_style": "Liệt kê nhóm quyền theo cụm, không chép máy móc quá dài.",
+    "evaluation_tags": [
+      "factoid",
+      "data_subject_rights",
+      "personal_data_protection"
+    ]
+  },
+  {
+    "id": "vn_law_pdp_003",
+    "domain": "personal_data_protection",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Một ứng dụng đã xin đồng ý xử lý dữ liệu cá nhân. Người dùng sau đó muốn rút lại sự đồng ý thì có quyền không?",
+    "ground_truth": "Có. Chủ thể dữ liệu có quyền rút lại sự đồng ý theo Nghị định 13/2023/NĐ-CP. Việc rút lại sự đồng ý không làm ảnh hưởng đến tính hợp pháp của hoạt động xử lý dữ liệu đã được đồng ý trước thời điểm rút lại, nếu việc xử lý trước đó phù hợp pháp luật.",
+    "reference_contexts": [
+      "Quyền của chủ thể dữ liệu theo Nghị định 13/2023/NĐ-CP bao gồm quyền rút lại sự đồng ý. Quyền này cần được hiểu theo thời điểm: rút lại cho tương lai, không tự động làm vô hiệu hoạt động xử lý hợp pháp đã xảy ra trước đó."
+    ],
+    "legal_basis": [
+      "Nghị định 13/2023/NĐ-CP, Điều 9"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-465185.aspx"
+    ],
+    "expected_answer_style": "Trả lời có, phân biệt hiệu lực tương lai và quá khứ.",
+    "evaluation_tags": [
+      "scenario",
+      "consent_withdrawal",
+      "personal_data_protection"
+    ]
+  },
+  {
+    "id": "vn_law_pdp_004",
+    "domain": "personal_data_protection",
+    "difficulty": "hard",
+    "query_type": "classification",
+    "question": "Vì sao dữ liệu cá nhân cần được xử lý theo nguyên tắc bảo vệ quyền riêng tư thay vì chỉ coi là dữ liệu kỹ thuật thông thường?",
+    "ground_truth": "Vì dữ liệu cá nhân gắn trực tiếp với quyền riêng tư, quyền con người và quyền cơ bản của công dân. Nghị định 13/2023/NĐ-CP đặt ra trách nhiệm bảo vệ dữ liệu cá nhân cho cơ quan, tổ chức, cá nhân có liên quan, không coi dữ liệu cá nhân chỉ là tài nguyên kỹ thuật được xử lý tùy ý.",
+    "reference_contexts": [
+      "Nghị định 13/2023/NĐ-CP tiếp cận bảo vệ dữ liệu cá nhân như một vấn đề liên quan đến quyền riêng tư và quyền con người, đồng thời đặt ra trách nhiệm pháp lý cho các chủ thể tham gia xử lý dữ liệu."
+    ],
+    "legal_basis": [
+      "Nghị định 13/2023/NĐ-CP"
+    ],
+    "source_urls": [
+      "https://vanban.chinhphu.vn/?docid=207759&pageid=27160"
+    ],
+    "expected_answer_style": "Giải thích theo nguyên tắc quyền và trách nhiệm pháp lý.",
+    "evaluation_tags": [
+      "conceptual",
+      "privacy_rights",
+      "personal_data_protection"
+    ]
+  },
+  {
+    "id": "vn_law_etrans_001",
+    "domain": "electronic_transactions",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Theo Luật Giao dịch điện tử 2023, thông tin trong thông điệp dữ liệu có bị phủ nhận giá trị pháp lý chỉ vì tồn tại dưới dạng điện tử không?",
+    "ground_truth": "Không. Thông tin trong thông điệp dữ liệu không bị phủ nhận giá trị pháp lý chỉ vì thông tin đó được thể hiện dưới dạng thông điệp dữ liệu.",
+    "reference_contexts": [
+      "Luật Giao dịch điện tử 2023 quy định giá trị pháp lý của thông điệp dữ liệu: thông tin không bị phủ nhận giá trị pháp lý chỉ vì được thể hiện dưới dạng thông điệp dữ liệu."
+    ],
+    "legal_basis": [
+      "Luật Giao dịch điện tử 2023, Điều 8"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx"
+    ],
+    "expected_answer_style": "Trả lời không và nêu đúng nguyên tắc giá trị pháp lý.",
+    "evaluation_tags": [
+      "factoid",
+      "data_message",
+      "electronic_transactions"
+    ]
+  },
+  {
+    "id": "vn_law_etrans_002",
+    "domain": "electronic_transactions",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Khi pháp luật yêu cầu thông tin phải được thể hiện bằng văn bản, thông điệp dữ liệu có thể đáp ứng yêu cầu này trong trường hợp nào?",
+    "ground_truth": "Thông điệp dữ liệu có thể đáp ứng yêu cầu bằng văn bản nếu thông tin trong thông điệp dữ liệu có thể truy cập và sử dụng được để tham chiếu.",
+    "reference_contexts": [
+      "Luật Giao dịch điện tử 2023 quy định trường hợp pháp luật yêu cầu thông tin bằng văn bản thì thông điệp dữ liệu đáp ứng yêu cầu nếu thông tin trong đó có thể truy cập và sử dụng được để tham chiếu."
+    ],
+    "legal_basis": [
+      "Luật Giao dịch điện tử 2023, Điều 9"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx"
+    ],
+    "expected_answer_style": "Nêu điều kiện truy cập và sử dụng để tham chiếu.",
+    "evaluation_tags": [
+      "scenario",
+      "writing_requirement",
+      "electronic_transactions"
+    ]
+  },
+  {
+    "id": "vn_law_etrans_003",
+    "domain": "electronic_transactions",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Thông điệp dữ liệu theo Luật Giao dịch điện tử 2023 có thể được thể hiện dưới những hình thức nào?",
+    "ground_truth": "Thông điệp dữ liệu có thể được thể hiện dưới dạng văn bản điện tử, tài liệu điện tử, chứng thư điện tử, chứng từ điện tử, hợp đồng điện tử, thư điện tử, điện tín, điện báo, fax và các hình thức trao đổi dữ liệu điện tử khác theo quy định pháp luật.",
+    "reference_contexts": [
+      "Luật Giao dịch điện tử 2023 mô tả hình thức thể hiện của thông điệp dữ liệu gồm nhiều dạng như văn bản điện tử, tài liệu điện tử, chứng thư điện tử, chứng từ điện tử, hợp đồng điện tử, thư điện tử, điện tín, điện báo, fax và hình thức trao đổi dữ liệu điện tử khác."
+    ],
+    "legal_basis": [
+      "Luật Giao dịch điện tử 2023, Điều 7"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx"
+    ],
+    "expected_answer_style": "Liệt kê đủ nhóm hình thức chính.",
+    "evaluation_tags": [
+      "factoid",
+      "data_message",
+      "electronic_transactions"
+    ]
+  },
+  {
+    "id": "vn_law_enterprise_001",
+    "domain": "enterprise_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Luật Doanh nghiệp 2020 điều chỉnh những loại hình doanh nghiệp nào?",
+    "ground_truth": "Luật Doanh nghiệp 2020 điều chỉnh việc thành lập, tổ chức quản lý, tổ chức lại, giải thể và hoạt động liên quan của doanh nghiệp, bao gồm công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh và doanh nghiệp tư nhân; đồng thời quy định về nhóm công ty.",
+    "reference_contexts": [
+      "Luật Doanh nghiệp 2020 điều chỉnh doanh nghiệp gồm công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh, doanh nghiệp tư nhân và quy định về nhóm công ty."
+    ],
+    "legal_basis": [
+      "Luật Doanh nghiệp 2020, Điều 1"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Doanh-nghiep/Luat-Doanh-nghiep-so-59-2020-QH14-427301.aspx"
+    ],
+    "expected_answer_style": "Nêu phạm vi điều chỉnh và liệt kê loại hình.",
+    "evaluation_tags": [
+      "factoid",
+      "enterprise_types",
+      "enterprise_law"
+    ]
+  },
+  {
+    "id": "vn_law_enterprise_002",
+    "domain": "enterprise_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Cơ quan nhà nước có được dùng tài sản nhà nước để thành lập doanh nghiệp nhằm thu lợi riêng cho cơ quan mình không?",
+    "ground_truth": "Không. Luật Doanh nghiệp 2020 cấm cơ quan nhà nước và đơn vị lực lượng vũ trang nhân dân sử dụng tài sản nhà nước để thành lập doanh nghiệp kinh doanh nhằm thu lợi riêng cho cơ quan, đơn vị mình.",
+    "reference_contexts": [
+      "Khoản về quyền thành lập và quản lý doanh nghiệp trong Luật Doanh nghiệp 2020 loại trừ trường hợp cơ quan nhà nước, đơn vị lực lượng vũ trang sử dụng tài sản nhà nước để thành lập doanh nghiệp nhằm thu lợi riêng."
+    ],
+    "legal_basis": [
+      "Luật Doanh nghiệp 2020, Điều 17 khoản 2"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Doanh-nghiep/Luat-Doanh-nghiep-so-59-2020-QH14-427301.aspx"
+    ],
+    "expected_answer_style": "Trả lời không và nêu chủ thể, tài sản, mục đích bị cấm.",
+    "evaluation_tags": [
+      "scenario",
+      "prohibited_founders",
+      "enterprise_law"
+    ]
+  },
+  {
+    "id": "vn_law_family_001",
+    "domain": "family_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Điều kiện về độ tuổi kết hôn theo Luật Hôn nhân và Gia đình 2014 là gì?",
+    "ground_truth": "Nam phải từ đủ 20 tuổi trở lên và nữ phải từ đủ 18 tuổi trở lên để đáp ứng điều kiện về độ tuổi kết hôn.",
+    "reference_contexts": [
+      "Luật Hôn nhân và Gia đình 2014 quy định điều kiện kết hôn về độ tuổi: nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên."
+    ],
+    "legal_basis": [
+      "Luật Hôn nhân và Gia đình 2014, Điều 8"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Hon-nhan-va-gia-dinh-2014-238640.aspx"
+    ],
+    "expected_answer_style": "Trả lời trực tiếp bằng mốc tuổi.",
+    "evaluation_tags": [
+      "factoid",
+      "marriage_conditions",
+      "family_law"
+    ]
+  },
+  {
+    "id": "vn_law_family_002",
+    "domain": "family_law",
+    "difficulty": "medium",
+    "query_type": "scenario",
+    "question": "Ngoài độ tuổi, việc kết hôn hợp pháp còn cần các điều kiện cơ bản nào?",
+    "ground_truth": "Việc kết hôn phải do nam và nữ tự nguyện quyết định; các bên không bị mất năng lực hành vi dân sự; và việc kết hôn không thuộc các trường hợp bị cấm theo Luật Hôn nhân và Gia đình.",
+    "reference_contexts": [
+      "Điều kiện kết hôn theo Luật Hôn nhân và Gia đình 2014 không chỉ gồm độ tuổi mà còn gồm sự tự nguyện, năng lực hành vi dân sự và không thuộc trường hợp cấm kết hôn."
+    ],
+    "legal_basis": [
+      "Luật Hôn nhân và Gia đình 2014, Điều 8"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Hon-nhan-va-gia-dinh-2014-238640.aspx"
+    ],
+    "expected_answer_style": "Không chỉ nêu tuổi; phải nêu đủ tự nguyện, năng lực, không bị cấm.",
+    "evaluation_tags": [
+      "scenario",
+      "marriage_conditions",
+      "family_law"
+    ]
+  },
+  {
+    "id": "vn_law_identity_001",
+    "domain": "identity_law",
+    "difficulty": "easy",
+    "query_type": "article_lookup",
+    "question": "Theo Luật Căn cước 2023, trẻ dưới 14 tuổi có bắt buộc phải làm thẻ căn cước không?",
+    "ground_truth": "Không bắt buộc. Người dưới 14 tuổi được cấp thẻ căn cước khi có nhu cầu; nghĩa vụ cấp đổi bắt buộc áp dụng theo các mốc tuổi luật định đối với người đã được cấp thẻ căn cước.",
+    "reference_contexts": [
+      "Luật Căn cước 2023 cho phép cấp thẻ căn cước cho người dưới 14 tuổi theo nhu cầu, không đặt ra yêu cầu bắt buộc chung cho mọi trẻ dưới 14 tuổi."
+    ],
+    "legal_basis": [
+      "Luật Căn cước 2023"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-26-2023-QH15-552422.aspx"
+    ],
+    "expected_answer_style": "Trả lời không bắt buộc, nêu điều kiện 'khi có nhu cầu'.",
+    "evaluation_tags": [
+      "factoid",
+      "identity_card",
+      "identity_law"
+    ]
+  },
+  {
+    "id": "vn_law_identity_002",
+    "domain": "identity_law",
+    "difficulty": "medium",
+    "query_type": "article_lookup",
+    "question": "Người đã được cấp thẻ căn cước phải thực hiện cấp đổi ở những mốc tuổi nào?",
+    "ground_truth": "Người đã được cấp thẻ căn cước phải thực hiện thủ tục cấp đổi khi đủ 14 tuổi, 25 tuổi, 40 tuổi và 60 tuổi.",
+    "reference_contexts": [
+      "Luật Căn cước 2023 quy định công dân Việt Nam đã được cấp thẻ căn cước phải cấp đổi khi đủ 14 tuổi, 25 tuổi, 40 tuổi và 60 tuổi."
+    ],
+    "legal_basis": [
+      "Luật Căn cước 2023, Điều 21"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-26-2023-QH15-552422.aspx"
+    ],
+    "expected_answer_style": "Liệt kê đủ bốn mốc tuổi.",
+    "evaluation_tags": [
+      "factoid",
+      "identity_card_renewal",
+      "identity_law"
+    ]
+  },
+  {
+    "id": "vn_law_cross_001",
+    "domain": "cross_domain",
+    "difficulty": "hard",
+    "query_type": "comparison",
+    "question": "So sánh ngắn gọn quyền được bảo vệ thông tin của người tiêu dùng với quyền của chủ thể dữ liệu cá nhân.",
+    "ground_truth": "Quyền được bảo vệ thông tin của người tiêu dùng tập trung vào bảo vệ thông tin và lợi ích hợp pháp của cá nhân trong quan hệ tiêu dùng với tổ chức, cá nhân kinh doanh. Quyền của chủ thể dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP rộng hơn theo hướng kiểm soát hoạt động xử lý dữ liệu cá nhân, bao gồm biết, đồng ý, truy cập, rút lại đồng ý, xóa, hạn chế, phản đối xử lý, khiếu nại, khởi kiện và yêu cầu bồi thường.",
+    "reference_contexts": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023 bảo vệ thông tin của người tiêu dùng trong giao dịch tiêu dùng. Nghị định 13/2023/NĐ-CP quy định quyền của chủ thể dữ liệu đối với hoạt động xử lý dữ liệu cá nhân nói chung, gồm nhiều quyền kiểm soát và khiếu kiện."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023, Điều 4",
+      "Nghị định 13/2023/NĐ-CP, Điều 9"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx",
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-465185.aspx"
+    ],
+    "expected_answer_style": "So sánh phạm vi quan hệ pháp luật và nhóm quyền, không trộn hai chế định.",
+    "evaluation_tags": [
+      "comparison",
+      "consumer_protection",
+      "personal_data_protection"
+    ]
+  },
+  {
+    "id": "vn_law_cross_002",
+    "domain": "cross_domain",
+    "difficulty": "hard",
+    "query_type": "adversarial",
+    "question": "Một hợp đồng điện tử có phải mặc nhiên vô hiệu chỉ vì không in ra giấy không?",
+    "ground_truth": "Không. Theo Luật Giao dịch điện tử 2023, thông tin trong thông điệp dữ liệu không bị phủ nhận giá trị pháp lý chỉ vì ở dạng điện tử. Nếu pháp luật yêu cầu bằng văn bản, thông điệp dữ liệu có thể đáp ứng yêu cầu khi thông tin có thể truy cập và sử dụng để tham chiếu; tuy nhiên hợp đồng vẫn phải đáp ứng các điều kiện có hiệu lực của giao dịch dân sự theo Bộ luật Dân sự.",
+    "reference_contexts": [
+      "Luật Giao dịch điện tử 2023 thừa nhận giá trị pháp lý của thông điệp dữ liệu và khả năng đáp ứng yêu cầu bằng văn bản khi thông tin truy cập được để tham chiếu. Bộ luật Dân sự 2015 vẫn đặt ra các điều kiện chung về năng lực chủ thể, tự nguyện, mục đích và nội dung hợp pháp."
+    ],
+    "legal_basis": [
+      "Luật Giao dịch điện tử 2023, Điều 8, Điều 9",
+      "Bộ luật Dân sự 2015, Điều 117"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx",
+      "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx"
+    ],
+    "expected_answer_style": "Bác bỏ giả định sai, sau đó kết hợp luật giao dịch điện tử và điều kiện dân sự.",
+    "evaluation_tags": [
+      "adversarial",
+      "electronic_contract",
+      "cross_domain"
+    ]
+  },
+  {
+    "id": "vn_law_cross_003",
+    "domain": "cross_domain",
+    "difficulty": "hard",
+    "query_type": "multi_hop_scenario",
+    "question": "Một app thương mại điện tử thu thập dữ liệu người dùng để bán hàng. Khi trả lời câu hỏi về nghĩa vụ pháp lý, cần xem xét ít nhất những nhóm quy định nào?",
+    "ground_truth": "Cần xem xét ít nhất Luật Bảo vệ quyền lợi người tiêu dùng 2023 về quyền được bảo vệ thông tin và được cung cấp thông tin minh bạch trong giao dịch tiêu dùng; Nghị định 13/2023/NĐ-CP về quyền của chủ thể dữ liệu và trách nhiệm xử lý dữ liệu cá nhân; và nếu giao dịch được thực hiện bằng phương tiện điện tử thì cần xét thêm Luật Giao dịch điện tử 2023 về giá trị pháp lý của thông điệp dữ liệu, hợp đồng điện tử và điều kiện truy cập, tham chiếu thông tin.",
+    "reference_contexts": [
+      "Một app thương mại điện tử có thể đồng thời rơi vào quan hệ tiêu dùng, quan hệ xử lý dữ liệu cá nhân và quan hệ giao dịch điện tử. Vì vậy, câu trả lời cần kết hợp luật bảo vệ người tiêu dùng, quy định bảo vệ dữ liệu cá nhân và luật giao dịch điện tử."
+    ],
+    "legal_basis": [
+      "Luật Bảo vệ quyền lợi người tiêu dùng 2023",
+      "Nghị định 13/2023/NĐ-CP",
+      "Luật Giao dịch điện tử 2023"
+    ],
+    "source_urls": [
+      "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Bao-ve-quyen-loi-nguoi-tieu-dung-2023-19-2023-QH15-500102.aspx",
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Nghi-dinh-13-2023-ND-CP-bao-ve-du-lieu-ca-nhan-465185.aspx",
+      "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx"
+    ],
+    "expected_answer_style": "Nhận diện đa miền pháp lý, không chỉ trả lời một luật.",
+    "evaluation_tags": [
+      "multi_hop",
+      "ecommerce",
+      "cross_domain"
+    ]
+  }
 ]

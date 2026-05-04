@@ -9,7 +9,16 @@ Usage:
 
 import json
 import os
+import sys
 import time
+
+# Windows consoles often default to cp1252; avoid UnicodeEncodeError on emoji/Vietnamese output.
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
 
 
 def main():
@@ -33,10 +42,10 @@ def main():
     search, reranker = build_pipeline()
     prod_results = evaluate_pipeline(search, reranker)
 
-    # Move reports to reports/
+    # Gom JSON vào reports/ (os.replace ghi đè file đích nếu đã tồn tại — ổn định khi chạy lại main.py)
     for f in ["ragas_report.json", "naive_baseline_report.json"]:
         if os.path.exists(f):
-            os.rename(f, f"reports/{f}")
+            os.replace(f, os.path.join("reports", f))
 
     # Step 3: Comparison
     print("\n📌 STEP 3: Comparison")

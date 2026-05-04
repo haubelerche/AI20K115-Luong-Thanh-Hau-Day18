@@ -2,6 +2,13 @@
 
 import os, sys, time
 
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.m1_chunking import load_documents, chunk_hierarchical
@@ -57,16 +64,23 @@ def run_query(query: str, search: HybridSearch, reranker: CrossEncoderReranker) 
     reranked = reranker.rerank(query, docs, top_k=RERANK_TOP_K)
     contexts = [r.text for r in reranked] if reranked else [r.text for r in results[:3]]
 
-    # TODO (nhóm): Replace with LLM generation for better scores
-    # from openai import OpenAI
-    # client = OpenAI()
-    # context_str = "\n\n".join(contexts)
-    # resp = client.chat.completions.create(model="gpt-4o-mini", messages=[
-    #     {"role": "system", "content": "Trả lời CHỈ dựa trên context. Nếu không có → nói 'Không tìm thấy.'"},
-    #     {"role": "user", "content": f"Context:\n{context_str}\n\nCâu hỏi: {query}"},
-    # ])
-    # answer = resp.choices[0].message.content
-    answer = contexts[0] if contexts else "Không tìm thấy thông tin."
+    context_str = "\n\n".join(contexts)
+
+    try:
+        if not os.getenv("OPENAI_API_KEY"):
+            raise ValueError("No API key")
+        from openai import OpenAI
+        client = OpenAI()
+        resp = client.chat.completions.create(model="gpt-4o-mini", messages=[
+            {"role": "system", "content": "Trả lời câu hỏi CHỈ dựa trên Context được cung cấp. Nếu không tìm thấy thông tin trong Context, hãy nói 'Không tìm thấy thông tin.' một cách rõ ràng."},
+            {"role": "user", "content": f"Context:\n{context_str}\n\nCâu hỏi: {query}"},
+        ], max_tokens=250, temperature=0.0)
+        answer = resp.choices[0].message.content
+    except Exception:
+        # Fallback when no API Key available to still pass pipeline
+        # Trả về câu đầu tiên của context đầu tiên
+        answer = contexts[0].split(". ")[0] + "." if contexts else "Không tìm thấy thông tin."
+        
     return answer, contexts
 
 

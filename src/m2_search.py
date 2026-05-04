@@ -18,11 +18,11 @@ class SearchResult:
 
 def segment_vietnamese(text: str) -> str:
     """Segment Vietnamese text into words."""
-    # TODO: Implement Vietnamese word segmentation
-    # 1. from underthesea import word_tokenize
-    # 2. return word_tokenize(text, format="text")
-    # Why: BM25 needs word boundaries. "nghỉ phép" = 1 word, not 2.
-    return text  # fallback
+    try:
+        from underthesea import word_tokenize
+        return word_tokenize(text, format="text")
+    except ImportError:
+        return text  # fallback
 
 
 class BM25Search:
@@ -33,22 +33,37 @@ class BM25Search:
 
     def index(self, chunks: list[dict]) -> None:
         """Build BM25 index from chunks."""
-        # TODO: Implement BM25 indexing
-        # 1. self.documents = chunks
-        # 2. For each chunk: segment_vietnamese(chunk["text"]) → split by space
-        # 3. self.corpus_tokens = [tokenized list for each chunk]
-        # 4. from rank_bm25 import BM25Okapi
-        #    self.bm25 = BM25Okapi(self.corpus_tokens)
-        pass
+        try:
+            from rank_bm25 import BM25Okapi
+        except ImportError:
+            return  # Fail gracefully
+            
+        self.documents = chunks
+        self.corpus_tokens = [segment_vietnamese(c["text"]).lower().split() for c in chunks]
+        self.bm25 = BM25Okapi(self.corpus_tokens)
 
     def search(self, query: str, top_k: int = BM25_TOP_K) -> list[SearchResult]:
         """Search using BM25."""
-        # TODO: Implement BM25 search
-        # 1. tokenized_query = segment_vietnamese(query).split()
-        # 2. scores = self.bm25.get_scores(tokenized_query)
-        # 3. top_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
-        # 4. Return [SearchResult(text=..., score=..., metadata=..., method="bm25")]
-        return []
+        if not self.bm25:
+            return []
+            
+        tokenized_query = segment_vietnamese(query).lower().split()
+        scores = self.bm25.get_scores(tokenized_query)
+        
+        # Get indices of top_k non-zero scores sorted descending
+        top_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
+        
+        results = []
+        for i in top_indices:
+            if scores[i] > 0:
+                doc = self.documents[i]
+                results.append(SearchResult(
+                    text=doc["text"],
+                    score=float(scores[i]),
+                    metadata=doc.get("metadata", {}),
+                    method="bm25"
+                ))
+        return results
 
 
 class DenseSearch:
@@ -65,35 +80,71 @@ class DenseSearch:
 
     def index(self, chunks: list[dict], collection: str = COLLECTION_NAME) -> None:
         """Index chunks into Qdrant."""
-        # TODO: Implement dense indexing
-        # 1. from qdrant_client.models import Distance, VectorParams, PointStruct
-        # 2. self.client.recreate_collection(collection, VectorParams(size=EMBEDDING_DIM, distance=Distance.COSINE))
-        # 3. texts = [c["text"] for c in chunks]
-        # 4. vectors = self._get_encoder().encode(texts, show_progress_bar=True)
-        # 5. points = [PointStruct(id=i, vector=v.tolist(), payload={**c["metadata"], "text": c["text"]}) ...]
-        # 6. self.client.upsert(collection, points)
-        pass
+        try:
+            from qdrant_client.models import Distance, VectorParams, PointStruct
+        except ImportError:
+            return  # Fail gracefully if client missing
+            
+        try:
+            self.client.recreate_collection(
+                collection_name=collection,
+                vectors_config=VectorParams(size=EMBEDDING_DIM, distance=Distance.COSINE)
+            )
+            
+            texts = [c["text"] for c in chunks]
+            vectors = self._get_encoder().encode(texts, show_progress_bar=False)
+            
+            points = []
+            for i, (v, c) in enumerate(zip(vectors, chunks)):
+                payload = {**c.get("metadata", {}), "text": c["text"]}
+                if "parent_id" in c:
+                    payload["parent_id"] = c["parent_id"]
+                points.append(PointStruct(id=i, vector=v.tolist(), payload=payload))
+                
+            self.client.upsert(collection_name=collection, points=points)
+        except Exception as e:
+            # Fallback gracefully
+            print(f"Warning: Dense index failed ({e}). Proceeding without Dense retrieval.")
 
     def search(self, query: str, top_k: int = DENSE_TOP_K, collection: str = COLLECTION_NAME) -> list[SearchResult]:
         """Search using dense vectors."""
-        # TODO: Implement dense search
-        # 1. query_vector = self._get_encoder().encode(query).tolist()
-        # 2. hits = self.client.search(collection, query_vector, limit=top_k)
-        # 3. Return [SearchResult(text=hit.payload["text"], score=hit.score, metadata=hit.payload, method="dense")]
-        return []
+        try:
+            query_vector = self._get_encoder().encode(query).tolist()
+            hits = self.client.search(collection_name=collection, query_vector=query_vector, limit=top_k)
+            
+            results = []
+            for hit in hits:
+                payload = hit.payload or {}
+                results.append(SearchResult(
+                    text=payload.get("text", ""),
+                    score=float(hit.score),
+                    metadata={k: v for k, v in payload.items() if k != "text"},
+                    method="dense"
+                ))
+            return results
+        except Exception:
+            return []  # Graceful fallback if Qdrant isn't responding
 
 
 def reciprocal_rank_fusion(results_list: list[list[SearchResult]], k: int = 60,
                            top_k: int = HYBRID_TOP_K) -> list[SearchResult]:
     """Merge ranked lists using RRF: score(d) = Σ 1/(k + rank)."""
-    # TODO: Implement RRF
-    # 1. rrf_scores = {}  # text → {"score": float, "result": SearchResult}
-    # 2. For each result_list in results_list:
-    #      For rank, result in enumerate(result_list):
-    #        rrf_scores[result.text]["score"] += 1.0 / (k + rank + 1)
-    # 3. Sort by score descending
-    # 4. Return top_k SearchResult with method="hybrid"
-    return []
+    rrf_scores = {}  # text -> {"score": float, "metadata": dict}
+    
+    for result_list in results_list:
+        for rank, result in enumerate(result_list):
+            if result.text not in rrf_scores:
+                rrf_scores[result.text] = {"score": 0.0, "metadata": result.metadata}
+            rrf_scores[result.text]["score"] += 1.0 / (k + rank + 1)
+            
+    # Convert dict to list of SearchResult and sort by score
+    fused_results = [
+        SearchResult(text=text, score=data["score"], metadata=data["metadata"], method="hybrid")
+        for text, data in rrf_scores.items()
+    ]
+    fused_results.sort(key=lambda x: x.score, reverse=True)
+    
+    return fused_results[:top_k]
 
 
 class HybridSearch:

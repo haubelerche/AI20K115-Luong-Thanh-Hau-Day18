@@ -29,12 +29,24 @@ Lab gồm **2 phần**:
 
 ## Quick Start
 
+**Bash (Linux / macOS / Git Bash)**
+
 ```bash
 git clone <repo-url> && cd lab18-production-rag
-docker compose up -d                    # Qdrant
+docker compose up -d                    # Qdrant (port 6333 — khớp config.py)
 pip install -r requirements.txt
 cp .env.example .env                    # Điền API keys
-python naive_baseline.py                # ⚠️ Chạy TRƯỚC để có baseline
+python naive_baseline.py                # Chạy TRƯỚC để có baseline
+```
+
+**PowerShell (Windows)**
+
+```powershell
+cd <đường-dẫn-thư-mục-lab>
+docker compose up -d
+pip install -r requirements.txt
+Copy-Item .env.example .env             # Rồi điền API keys
+python naive_baseline.py
 ```
 
 ## Chạy toàn bộ
@@ -61,24 +73,27 @@ lab18-production-rag/
 ├── docker-compose.yml          # Qdrant local
 ├── .env.example                # API keys template
 │
-├── data/                       # Sample corpus tiếng Việt
-│   ├── sample_01.md
+├── data/                       # Corpus tiếng Việt (*.md)
+│   ├── sample_01.md            # Mẫu tối thiểu (README)
 │   ├── sample_02.md
-│   └── sample_03.md
-├── test_set.json               # 20 Q&A pairs
+│   ├── sample_03.md
+│   └── …                       # Có thể thêm tài liệu .md khác
+├── test_set.json               # Bộ câu hỏi–đáp án chuẩn (JSON, RAGAS)
 │
-├── src/                        # ★ Scaffold code (có TODO markers)
+├── src/
 │   ├── m1_chunking.py          # Module 1: Chunking
 │   ├── m2_search.py            # Module 2: Hybrid Search
 │   ├── m3_rerank.py            # Module 3: Reranking
-│   ├── m4_eval.py              # Module 4: Evaluation
+│   ├── m4_eval.py              # Module 4: Evaluation (RAGAS)
+│   ├── m5_enrichment.py        # Enrichment (bonus / pipeline)
 │   └── pipeline.py             # Ghép nhóm
 │
 ├── tests/                      # Auto-grading
 │   ├── test_m1.py
 │   ├── test_m2.py
 │   ├── test_m3.py
-│   └── test_m4.py
+│   ├── test_m4.py
+│   └── test_m5.py
 │
 ├── analysis/                   # ★ Deliverable
 │   ├── failure_analysis.md     # Phân tích failures (nhóm)
